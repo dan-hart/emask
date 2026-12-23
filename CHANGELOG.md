@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 — 2026-12-23
+
+- Fix the HTTP 403 error that prevented `emask ddg` from creating new
+  DuckDuckGo email aliases.
+
 ## 0.1.4 — 2026-11-09
 
 - Mint masked addresses on iPhone with a Shortcut and an API behind Tailscale
