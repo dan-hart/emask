@@ -4,13 +4,8 @@
 use anyhow::anyhow;
 use std::time::Duration;
 
-/// Sent on every request. DuckDuckGo rejects curl's default User-Agent with an
-/// empty 403, but is happy with an honest tool identifier like this one.
-pub const USER_AGENT: &str = concat!(
-    "emask/",
-    env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/dan-hart/emask)"
-);
+/// DuckDuckGo returns an empty 403 when this includes the project URL.
+pub const USER_AGENT: &str = concat!("emask/", env!("CARGO_PKG_VERSION"));
 
 pub fn agent() -> ureq::Agent {
     ureq::AgentBuilder::new()
@@ -47,5 +42,16 @@ pub fn truncate(s: &str, max_chars: usize) -> String {
         s.to_string()
     } else {
         format!("{}…", s.chars().take(max_chars).collect::<String>())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::USER_AGENT;
+
+    #[test]
+    fn duckduckgo_user_agent_identifies_emask_without_a_url() {
+        assert!(USER_AGENT.starts_with("emask/"));
+        assert!(!USER_AGENT.contains("://"), "{USER_AGENT}");
     }
 }
